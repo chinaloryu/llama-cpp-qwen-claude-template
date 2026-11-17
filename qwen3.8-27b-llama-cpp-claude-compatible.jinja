@@ -30,7 +30,7 @@
             {%- elif 'text' in item %}
                 {{- item.text }}
             {%- else %}
-                {{- raise_exception('Unexpected item type in content.') }}
+                {{- item | tojson }}
             {%- endif %}
         {%- endfor %}
     {%- elif content is none or content is undefined %}
