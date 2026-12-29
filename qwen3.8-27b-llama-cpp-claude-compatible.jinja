@@ -29,6 +29,8 @@
                 {{- '<|vision_start|><|video_pad|><|vision_end|>' }}
             {%- elif 'text' in item %}
                 {{- item.text }}
+            {%- elif item.type == 'tool_reference' %}
+                {{- 'Tool ' ~ (item.name | default(item.tool_name | default(''))) ~ ' is loaded and can be called now.' }}
             {%- else %}
                 {{- item | tojson }}
             {%- endif %}
